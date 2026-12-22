@@ -20,6 +20,10 @@ class ScopedPropertyAccessExpressionParser extends AbstractParser
 
     public function parse(ScopedPropertyAccessExpression $node)
     {
+        if (!($this->context instanceof MethodCall)) {
+            return $this->context;
+        }
+
         $this->context->methodName = $node->memberName->getFullText($node->getRoot()->getFullText());
         $this->context->className = $this->resolveClassName($node);
 
